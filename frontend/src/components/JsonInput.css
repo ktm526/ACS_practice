@@ -1,0 +1,136 @@
+.json-input-container {
+  background: linear-gradient(145deg, #1a1a2e, #16213e);
+  border-radius: 12px;
+  padding: 20px;
+  border: 1px solid #2d3a4f;
+}
+
+.json-input-container h3 {
+  margin: 0 0 16px 0;
+  color: #e8e8e8;
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+.file-upload-area {
+  border: 2px dashed #30363d;
+  border-radius: 12px;
+  padding: 32px 20px;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  background: rgba(0, 0, 0, 0.2);
+  margin-bottom: 16px;
+}
+
+.file-upload-area:hover {
+  border-color: #58a6ff;
+  background: rgba(88, 166, 255, 0.05);
+}
+
+.file-upload-area.uploading {
+  border-color: #d29922;
+  background: rgba(210, 153, 34, 0.05);
+  cursor: wait;
+}
+
+.upload-icon {
+  font-size: 40px;
+  margin-bottom: 12px;
+}
+
+.upload-text {
+  color: #c9d1d9;
+  font-size: 15px;
+  font-weight: 500;
+  margin: 0 0 6px 0;
+}
+
+.upload-hint {
+  color: #6e7681;
+  font-size: 13px;
+  margin: 0;
+}
+
+.json-input-actions {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.btn {
+  padding: 10px 16px;
+  border: none;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-secondary {
+  background: #21262d;
+  color: #c9d1d9;
+  border: 1px solid #30363d;
+  flex: 1;
+}
+
+.btn-secondary:hover {
+  background: #30363d;
+  border-color: #484f58;
+}
+
+.current-data-info {
+  background: rgba(0, 0, 0, 0.2);
+  border-radius: 8px;
+  padding: 14px;
+  margin-bottom: 12px;
+}
+
+.current-data-info h4 {
+  margin: 0 0 10px 0;
+  color: #8b949e;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.data-stats {
+  display: flex;
+  gap: 16px;
+}
+
+.data-stats span {
+  color: #c9d1d9;
+  font-size: 14px;
+}
+
+.server-status {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px;
+  background: rgba(46, 160, 67, 0.1);
+  border: 1px solid rgba(46, 160, 67, 0.3);
+  border-radius: 8px;
+  font-size: 13px;
+  color: #3fb950;
+}
+
+.status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  animation: pulse 2s infinite;
+}
+
+.status-dot.online {
+  background: #3fb950;
+  box-shadow: 0 0 8px #3fb950;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}

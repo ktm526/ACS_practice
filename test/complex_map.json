@@ -1,0 +1,17 @@
+{
+  "nodes": [
+    { "id": "entrance", "x": 50, "y": 200, "label": "정문", "connections": ["hub1"] },
+    { "id": "hub1", "x": 150, "y": 200, "label": "허브 1", "connections": ["entrance", "warehouse_a", "warehouse_b", "hub2"] },
+    { "id": "warehouse_a", "x": 150, "y": 80, "label": "A동 창고", "connections": ["hub1", "station_a1", "station_a2"] },
+    { "id": "warehouse_b", "x": 150, "y": 320, "label": "B동 창고", "connections": ["hub1", "station_b1", "station_b2"] },
+    { "id": "station_a1", "x": 280, "y": 50, "label": "A-1 스테이션", "connections": ["warehouse_a", "hub2"] },
+    { "id": "station_a2", "x": 280, "y": 110, "label": "A-2 스테이션", "connections": ["warehouse_a", "hub2"] },
+    { "id": "station_b1", "x": 280, "y": 290, "label": "B-1 스테이션", "connections": ["warehouse_b", "hub2"] },
+    { "id": "station_b2", "x": 280, "y": 350, "label": "B-2 스테이션", "connections": ["warehouse_b", "hub2"] },
+    { "id": "hub2", "x": 380, "y": 200, "label": "허브 2", "connections": ["hub1", "station_a1", "station_a2", "station_b1", "station_b2", "assembly", "charging"] },
+    { "id": "assembly", "x": 500, "y": 150, "label": "조립동", "connections": ["hub2", "qc", "exit"] },
+    { "id": "qc", "x": 500, "y": 250, "label": "품질검사", "connections": ["hub2", "assembly", "exit"] },
+    { "id": "charging", "x": 450, "y": 350, "label": "충전소", "connections": ["hub2"] },
+    { "id": "exit", "x": 620, "y": 200, "label": "출하구", "connections": ["assembly", "qc"] }
+  ]
+}

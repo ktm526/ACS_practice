@@ -1,0 +1,11 @@
+{
+  "nodes": [
+    { "id": "node1", "x": 100, "y": 100, "label": "입구", "connections": ["node2", "node3"] },
+    { "id": "node2", "x": 300, "y": 80, "label": "창고 A", "connections": ["node1", "node4", "node5"] },
+    { "id": "node3", "x": 150, "y": 280, "label": "창고 B", "connections": ["node1", "node6"] },
+    { "id": "node4", "x": 450, "y": 120, "label": "작업장 1", "connections": ["node2", "node7"] },
+    { "id": "node5", "x": 350, "y": 220, "label": "작업장 2", "connections": ["node2", "node6", "node7"] },
+    { "id": "node6", "x": 250, "y": 350, "label": "충전소", "connections": ["node3", "node5"] },
+    { "id": "node7", "x": 500, "y": 280, "label": "출구", "connections": ["node4", "node5"] }
+  ]
+}

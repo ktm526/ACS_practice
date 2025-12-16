@@ -1,0 +1,256 @@
+.robot-manager {
+  background: linear-gradient(145deg, #1a1a2e, #16213e);
+  border-radius: 12px;
+  padding: 20px;
+  border: 1px solid #2d3a4f;
+}
+
+.robot-manager h3 {
+  margin: 0 0 16px 0;
+  color: #e8e8e8;
+  font-size: 1.1rem;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.loading-spin {
+  animation: spin 1s linear infinite;
+  display: inline-block;
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.robot-manager .add-form {
+  background: rgba(0, 0, 0, 0.2);
+  border-radius: 8px;
+  padding: 14px;
+  margin-bottom: 16px;
+}
+
+.robot-manager .add-form input,
+.robot-manager .add-form select,
+.robot-manager .edit-form input,
+.robot-manager .edit-form select {
+  width: 100%;
+  padding: 10px 12px;
+  background: #0d1117;
+  border: 1px solid #30363d;
+  border-radius: 6px;
+  color: #c9d1d9;
+  font-size: 14px;
+  margin-bottom: 10px;
+  box-sizing: border-box;
+}
+
+.robot-manager .add-form input:focus,
+.robot-manager .add-form select:focus,
+.robot-manager .edit-form input:focus,
+.robot-manager .edit-form select:focus {
+  outline: none;
+  border-color: #58a6ff;
+}
+
+.robot-manager .form-row {
+  display: flex;
+  gap: 10px;
+}
+
+.robot-manager .form-row select {
+  flex: 1;
+  min-width: 0;
+}
+
+.robot-manager .btn-add {
+  width: 100%;
+  padding: 10px;
+  background: linear-gradient(135deg, #238636, #2ea043);
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 500;
+  transition: all 0.2s ease;
+}
+
+.robot-manager .btn-add:hover {
+  background: linear-gradient(135deg, #2ea043, #3fb950);
+  transform: translateY(-1px);
+}
+
+.robot-manager .btn-add:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.robot-manager .item-list {
+  max-height: 350px;
+  overflow-y: auto;
+}
+
+.robot-manager .item-list::-webkit-scrollbar {
+  width: 6px;
+}
+
+.robot-manager .item-list::-webkit-scrollbar-track {
+  background: #161b22;
+  border-radius: 3px;
+}
+
+.robot-manager .item-list::-webkit-scrollbar-thumb {
+  background: #30363d;
+  border-radius: 3px;
+}
+
+.robot-manager .item-card {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid #30363d;
+  border-radius: 8px;
+  padding: 14px;
+  margin-bottom: 10px;
+  transition: all 0.2s ease;
+}
+
+.robot-manager .item-card:hover {
+  border-color: #484f58;
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.robot-manager .item-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.robot-manager .item-name {
+  color: #e8e8e8;
+  font-weight: 500;
+  font-size: 15px;
+}
+
+.robot-manager .status-badge {
+  padding: 4px 10px;
+  border-radius: 12px;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.robot-status-idle {
+  background: rgba(139, 148, 158, 0.2);
+  color: #8b949e;
+}
+
+.robot-status-moving {
+  background: rgba(56, 139, 253, 0.2);
+  color: #58a6ff;
+}
+
+.robot-status-charging {
+  background: rgba(187, 128, 9, 0.2);
+  color: #d29922;
+}
+
+.robot-status-error {
+  background: rgba(248, 81, 73, 0.2);
+  color: #f85149;
+}
+
+.robot-manager .item-details {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  color: #8b949e;
+  font-size: 13px;
+  margin-bottom: 10px;
+}
+
+.robot-manager .item-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.robot-manager .btn-edit,
+.robot-manager .btn-delete,
+.robot-manager .btn-save,
+.robot-manager .btn-cancel {
+  flex: 1;
+  padding: 8px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 500;
+  transition: all 0.2s ease;
+}
+
+.robot-manager .btn-edit {
+  background: rgba(56, 139, 253, 0.1);
+  color: #58a6ff;
+  border: 1px solid rgba(56, 139, 253, 0.3);
+}
+
+.robot-manager .btn-edit:hover {
+  background: rgba(56, 139, 253, 0.2);
+}
+
+.robot-manager .btn-delete {
+  background: rgba(248, 81, 73, 0.1);
+  color: #f85149;
+  border: 1px solid rgba(248, 81, 73, 0.3);
+}
+
+.robot-manager .btn-delete:hover {
+  background: rgba(248, 81, 73, 0.2);
+}
+
+.robot-manager .btn-save {
+  background: linear-gradient(135deg, #238636, #2ea043);
+  color: white;
+}
+
+.robot-manager .btn-save:hover {
+  background: linear-gradient(135deg, #2ea043, #3fb950);
+}
+
+.robot-manager .btn-cancel {
+  background: #21262d;
+  color: #c9d1d9;
+  border: 1px solid #30363d;
+}
+
+.robot-manager .btn-cancel:hover {
+  background: #30363d;
+}
+
+.robot-manager .edit-form {
+  display: flex;
+  flex-direction: column;
+}
+
+.robot-manager .edit-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.robot-manager .empty-message {
+  text-align: center;
+  color: #6e7681;
+  padding: 30px;
+  font-size: 14px;
+}
+
+.robot-manager .btn-edit:disabled,
+.robot-manager .btn-delete:disabled,
+.robot-manager .btn-save:disabled,
+.robot-manager .btn-cancel:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
