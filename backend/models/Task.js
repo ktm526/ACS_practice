@@ -1,52 +1,24 @@
+// ============================================
+// TODO: Task 모델 정의
+// ============================================
+// 작업 정보를 저장하는 모델
+// 
+// 필요한 필드:
+// - id: STRING (Primary Key) - 작업 고유 ID
+// - name: STRING - 작업 이름
+// - robotId: STRING - 할당된 로봇 ID
+// - toNodeId: STRING - 목적지 노드 ID
+// - status: ENUM - 상태 ('pending', 'in_progress', 'completed', 'cancelled')
+// - path: JSON - 계산된 경로 (노드 ID 배열)
+// 
+// 참고: https://sequelize.org/docs/v6/core-concepts/model-basics/
+// ============================================
+
 const { DataTypes } = require('sequelize');
-const sequelize = require('../config/database');
 
-const Task = sequelize.define('Task', {
-  id: {
-    type: DataTypes.STRING,
-    primaryKey: true,
-    allowNull: false
-  },
-  name: {
-    type: DataTypes.STRING,
-    allowNull: false
-  },
-  robotId: {
-    type: DataTypes.STRING,
-    allowNull: true,
-    field: 'robot_id'
-  },
-  toNodeId: {
-    type: DataTypes.STRING,
-    allowNull: true,
-    field: 'to_node_id'
-  },
-  status: {
-    type: DataTypes.STRING,
-    allowNull: false,
-    defaultValue: 'pending'
-    // pending: 대기, in_progress: 진행중, completed: 완료, cancelled: 취소
-  },
-  path: {
-    type: DataTypes.TEXT,
-    allowNull: true,
-    get() {
-      const value = this.getDataValue('path');
-      return value ? JSON.parse(value) : [];
-    },
-    set(value) {
-      this.setDataValue('path', JSON.stringify(value || []));
-    }
-  },
-  distance: {
-    type: DataTypes.FLOAT,
-    allowNull: true,
-    defaultValue: 0
-  }
-}, {
-  tableName: 'tasks',
-  timestamps: true,
-  underscored: true
-});
-
-module.exports = Task;
+module.exports = (sequelize) => {
+  // TODO: Task 모델 정의
+  const Task = null; // sequelize.define('Task', { ... })
+  
+  return Task;
+};

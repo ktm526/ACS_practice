@@ -1,118 +1,85 @@
-const { Robot } = require('../models');
+// ============================================
+// TODO: Robot 컨트롤러
+// ============================================
+// 로봇 CRUD API 핸들러
+// 
+// 구현해야 할 함수:
+// - getAll: 모든 로봇 조회
+// - getById: 특정 로봇 조회
+// - create: 로봇 생성
+// - bulkCreate: 로봇 일괄 생성
+// - update: 로봇 정보 수정
+// - updatePosition: 로봇 위치 업데이트
+// - updateStatus: 로봇 상태 업데이트
+// - delete: 로봇 삭제
+// - deleteAll: 모든 로봇 삭제
+// ============================================
 
-class RobotController {
-  // GET /api/robots
-  async getAll(req, res) {
-    try {
-      const robots = await Robot.findAll();
-      res.json(robots);
-    } catch (error) {
-      res.status(500).json({ error: error.message });
-    }
-  }
+// TODO: Robot 모델 가져오기
+// const { Robot } = require('../models');
 
-  // GET /api/robots/:id
-  async getById(req, res) {
-    try {
-      const robot = await Robot.findByPk(req.params.id);
-      if (!robot) {
-        return res.status(404).json({ error: 'Robot not found' });
-      }
-      res.json(robot);
-    } catch (error) {
-      res.status(500).json({ error: error.message });
-    }
-  }
+// 모든 로봇 조회
+const getAll = async (req, res) => {
+  // TODO: 구현
+  res.json([]);
+};
 
-  // POST /api/robots
-  async create(req, res) {
-    try {
-      const robot = await Robot.create(req.body);
-      res.status(201).json(robot);
-    } catch (error) {
-      res.status(400).json({ error: error.message });
-    }
-  }
+// 특정 로봇 조회
+const getById = async (req, res) => {
+  // TODO: 구현
+  res.status(404).json({ error: 'Not implemented' });
+};
 
-  // POST /api/robots/bulk
-  async bulkCreate(req, res) {
-    try {
-      const robots = await Robot.bulkCreate(req.body, {
-        updateOnDuplicate: ['name', 'node_id', 'status', 'updated_at']
-      });
-      res.status(201).json(robots);
-    } catch (error) {
-      res.status(400).json({ error: error.message });
-    }
-  }
+// 로봇 생성
+const create = async (req, res) => {
+  // TODO: 구현
+  res.status(501).json({ error: 'Not implemented' });
+};
 
-  // PUT /api/robots/:id
-  async update(req, res) {
-    try {
-      const robot = await Robot.findByPk(req.params.id);
-      if (!robot) {
-        return res.status(404).json({ error: 'Robot not found' });
-      }
-      await robot.update(req.body);
-      res.json(robot);
-    } catch (error) {
-      res.status(400).json({ error: error.message });
-    }
-  }
+// 로봇 일괄 생성
+const bulkCreate = async (req, res) => {
+  // TODO: 구현
+  res.status(501).json({ error: 'Not implemented' });
+};
 
-  // PATCH /api/robots/:id/position - 노드 위치 업데이트
-  async updatePosition(req, res) {
-    try {
-      const { nodeId } = req.body;
-      const robot = await Robot.findByPk(req.params.id);
-      if (!robot) {
-        return res.status(404).json({ error: 'Robot not found' });
-      }
-      await robot.update({ nodeId });
-      res.json(robot);
-    } catch (error) {
-      res.status(400).json({ error: error.message });
-    }
-  }
+// 로봇 정보 수정
+const update = async (req, res) => {
+  // TODO: 구현
+  res.status(501).json({ error: 'Not implemented' });
+};
 
-  // PATCH /api/robots/:id/status
-  async updateStatus(req, res) {
-    try {
-      const { status } = req.body;
-      const robot = await Robot.findByPk(req.params.id);
-      if (!robot) {
-        return res.status(404).json({ error: 'Robot not found' });
-      }
-      await robot.update({ status });
-      res.json(robot);
-    } catch (error) {
-      res.status(400).json({ error: error.message });
-    }
-  }
+// 로봇 위치 업데이트
+const updatePosition = async (req, res) => {
+  // TODO: 구현
+  res.status(501).json({ error: 'Not implemented' });
+};
 
-  // DELETE /api/robots/:id
-  async delete(req, res) {
-    try {
-      const robot = await Robot.findByPk(req.params.id);
-      if (!robot) {
-        return res.status(404).json({ error: 'Robot not found' });
-      }
-      await robot.destroy();
-      res.status(204).send();
-    } catch (error) {
-      res.status(500).json({ error: error.message });
-    }
-  }
+// 로봇 상태 업데이트
+const updateStatus = async (req, res) => {
+  // TODO: 구현
+  res.status(501).json({ error: 'Not implemented' });
+};
 
-  // DELETE /api/robots
-  async deleteAll(req, res) {
-    try {
-      await Robot.destroy({ where: {} });
-      res.status(204).send();
-    } catch (error) {
-      res.status(500).json({ error: error.message });
-    }
-  }
-}
+// 로봇 삭제
+const remove = async (req, res) => {
+  // TODO: 구현
+  res.status(501).json({ error: 'Not implemented' });
+};
 
-module.exports = new RobotController();
+// 모든 로봇 삭제
+const removeAll = async (req, res) => {
+  // TODO: 구현
+  res.status(501).json({ error: 'Not implemented' });
+};
+
+module.exports = {
+  getAll,
+  getById,
+  create,
+  bulkCreate,
+  update,
+  updatePosition,
+  updateStatus,
+  delete: remove,
+  deleteAll: removeAll,
+};

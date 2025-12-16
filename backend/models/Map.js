@@ -1,42 +1,23 @@
+// ============================================
+// TODO: Map 모델 정의
+// ============================================
+// 맵의 노드 정보를 저장하는 모델
+// 
+// 필요한 필드:
+// - id: STRING (Primary Key) - 노드 고유 ID
+// - label: STRING - 노드 라벨 (표시명)
+// - x: FLOAT - X 좌표
+// - y: FLOAT - Y 좌표
+// - connections: JSON - 연결된 노드 ID 배열
+// 
+// 참고: https://sequelize.org/docs/v6/core-concepts/model-basics/
+// ============================================
+
 const { DataTypes } = require('sequelize');
-const sequelize = require('../config/database');
 
-const Map = sequelize.define('Map', {
-  id: {
-    type: DataTypes.STRING,
-    primaryKey: true,
-    allowNull: false
-  },
-  x: {
-    type: DataTypes.FLOAT,
-    allowNull: false,
-    defaultValue: 0
-  },
-  y: {
-    type: DataTypes.FLOAT,
-    allowNull: false,
-    defaultValue: 0
-  },
-  label: {
-    type: DataTypes.STRING,
-    allowNull: true
-  },
-  connections: {
-    type: DataTypes.TEXT,
-    allowNull: true,
-    defaultValue: '[]',
-    get() {
-      const value = this.getDataValue('connections');
-      return value ? JSON.parse(value) : [];
-    },
-    set(value) {
-      this.setDataValue('connections', JSON.stringify(value || []));
-    }
-  }
-}, {
-  tableName: 'maps',
-  timestamps: true,
-  underscored: true
-});
-
-module.exports = Map;
+module.exports = (sequelize) => {
+  // TODO: Map 모델 정의
+  const Map = null; // sequelize.define('Map', { ... })
+  
+  return Map;
+};

@@ -1,31 +1,22 @@
+// ============================================
+// TODO: Robot 모델 정의
+// ============================================
+// 로봇 정보를 저장하는 모델
+// 
+// 필요한 필드:
+// - id: STRING (Primary Key) - 로봇 고유 ID
+// - name: STRING - 로봇 이름
+// - nodeId: STRING - 현재 위치한 노드 ID
+// - status: ENUM - 상태 ('idle', 'moving', 'charging', 'error')
+// 
+// 참고: https://sequelize.org/docs/v6/core-concepts/model-basics/
+// ============================================
+
 const { DataTypes } = require('sequelize');
-const sequelize = require('../config/database');
 
-const Robot = sequelize.define('Robot', {
-  id: {
-    type: DataTypes.STRING,
-    primaryKey: true,
-    allowNull: false
-  },
-  name: {
-    type: DataTypes.STRING,
-    allowNull: false
-  },
-  nodeId: {
-    type: DataTypes.STRING,
-    allowNull: true,
-    field: 'node_id'
-  },
-  status: {
-    type: DataTypes.STRING,
-    allowNull: false,
-    defaultValue: 'idle'
-    // idle: 대기, error: 에러, charging: 충전, moving: 이동
-  }
-}, {
-  tableName: 'robots',
-  timestamps: true,
-  underscored: true
-});
-
-module.exports = Robot;
+module.exports = (sequelize) => {
+  // TODO: Robot 모델 정의
+  const Robot = null; // sequelize.define('Robot', { ... })
+  
+  return Robot;
+};

@@ -1,88 +1,69 @@
-const { Map } = require('../models');
+// ============================================
+// TODO: Map 컨트롤러
+// ============================================
+// 맵 노드 CRUD API 핸들러
+// 
+// 구현해야 할 함수:
+// - getAll: 모든 노드 조회
+// - getById: 특정 노드 조회
+// - create: 노드 생성
+// - bulkCreate: 노드 일괄 생성
+// - update: 노드 수정
+// - delete: 노드 삭제
+// - deleteAll: 모든 노드 삭제
+// ============================================
 
-class MapController {
-  // GET /api/maps
-  async getAll(req, res) {
-    try {
-      const maps = await Map.findAll();
-      res.json(maps);
-    } catch (error) {
-      res.status(500).json({ error: error.message });
-    }
-  }
+// TODO: Map 모델 가져오기
+// const { Map } = require('../models');
 
-  // GET /api/maps/:id
-  async getById(req, res) {
-    try {
-      const map = await Map.findByPk(req.params.id);
-      if (!map) {
-        return res.status(404).json({ error: 'Map not found' });
-      }
-      res.json(map);
-    } catch (error) {
-      res.status(500).json({ error: error.message });
-    }
-  }
+// 모든 맵 노드 조회
+const getAll = async (req, res) => {
+  // TODO: 구현
+  res.json([]);
+};
 
-  // POST /api/maps
-  async create(req, res) {
-    try {
-      const map = await Map.create(req.body);
-      res.status(201).json(map);
-    } catch (error) {
-      res.status(400).json({ error: error.message });
-    }
-  }
+// 특정 맵 노드 조회
+const getById = async (req, res) => {
+  // TODO: 구현
+  res.status(404).json({ error: 'Not implemented' });
+};
 
-  // POST /api/maps/bulk
-  async bulkCreate(req, res) {
-    try {
-      const maps = await Map.bulkCreate(req.body, {
-        updateOnDuplicate: ['x', 'y', 'label', 'connections', 'updated_at']
-      });
-      res.status(201).json(maps);
-    } catch (error) {
-      res.status(400).json({ error: error.message });
-    }
-  }
+// 맵 노드 생성
+const create = async (req, res) => {
+  // TODO: 구현
+  res.status(501).json({ error: 'Not implemented' });
+};
 
-  // PUT /api/maps/:id
-  async update(req, res) {
-    try {
-      const map = await Map.findByPk(req.params.id);
-      if (!map) {
-        return res.status(404).json({ error: 'Map not found' });
-      }
-      await map.update(req.body);
-      res.json(map);
-    } catch (error) {
-      res.status(400).json({ error: error.message });
-    }
-  }
+// 맵 노드 일괄 생성
+const bulkCreate = async (req, res) => {
+  // TODO: 구현
+  res.status(501).json({ error: 'Not implemented' });
+};
 
-  // DELETE /api/maps/:id
-  async delete(req, res) {
-    try {
-      const map = await Map.findByPk(req.params.id);
-      if (!map) {
-        return res.status(404).json({ error: 'Map not found' });
-      }
-      await map.destroy();
-      res.status(204).send();
-    } catch (error) {
-      res.status(500).json({ error: error.message });
-    }
-  }
+// 맵 노드 수정
+const update = async (req, res) => {
+  // TODO: 구현
+  res.status(501).json({ error: 'Not implemented' });
+};
 
-  // DELETE /api/maps
-  async deleteAll(req, res) {
-    try {
-      await Map.destroy({ where: {} });
-      res.status(204).send();
-    } catch (error) {
-      res.status(500).json({ error: error.message });
-    }
-  }
-}
+// 맵 노드 삭제
+const remove = async (req, res) => {
+  // TODO: 구현
+  res.status(501).json({ error: 'Not implemented' });
+};
 
-module.exports = new MapController();
+// 모든 맵 노드 삭제
+const removeAll = async (req, res) => {
+  // TODO: 구현
+  res.status(501).json({ error: 'Not implemented' });
+};
+
+module.exports = {
+  getAll,
+  getById,
+  create,
+  bulkCreate,
+  update,
+  delete: remove,
+  deleteAll: removeAll,
+};

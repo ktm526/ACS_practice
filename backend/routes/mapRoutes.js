@@ -1,27 +1,26 @@
+// ============================================
+// TODO: Map 라우터
+// ============================================
+// 맵 노드 관련 API 라우트 정의
+// 
+// 구현해야 할 라우트:
+// - GET    /          : 모든 노드 조회
+// - GET    /:id       : 특정 노드 조회
+// - POST   /          : 노드 생성
+// - POST   /bulk      : 노드 일괄 생성
+// - PUT    /:id       : 노드 수정
+// - DELETE /:id       : 노드 삭제
+// - DELETE /          : 모든 노드 삭제
+// ============================================
+
 const express = require('express');
 const router = express.Router();
-const mapController = require('../controllers/mapController');
+const { mapController } = require('../controllers');
 
-// GET /api/maps - 모든 맵 노드 조회
+// TODO: 라우트 정의
 router.get('/', mapController.getAll);
-
-// GET /api/maps/:id - 특정 맵 노드 조회
-router.get('/:id', mapController.getById);
-
-// POST /api/maps - 새 맵 노드 생성
-router.post('/', mapController.create);
-
-// POST /api/maps/bulk - 여러 맵 노드 일괄 생성/업데이트
-router.post('/bulk', mapController.bulkCreate);
-
-// PUT /api/maps/:id - 맵 노드 수정
-router.put('/:id', mapController.update);
-
-// DELETE /api/maps/:id - 특정 맵 노드 삭제
-router.delete('/:id', mapController.delete);
-
-// DELETE /api/maps - 모든 맵 노드 삭제
-router.delete('/', mapController.deleteAll);
+// router.get('/:id', mapController.getById);
+// router.post('/', mapController.create);
+// ... 나머지 라우트 구현
 
 module.exports = router;
-

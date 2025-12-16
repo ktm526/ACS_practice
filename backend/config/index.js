@@ -1,8 +1,15 @@
-require('dotenv').config();
+// ============================================
+// TODO: 환경 설정
+// ============================================
+// 서버 포트, 데이터베이스 경로 등 환경 변수 관리
+// 
+// 구현해야 할 내용:
+// 1. PORT 설정 (기본값: 3000)
+// 2. DB_PATH 설정 (SQLite 파일 경로)
+// 3. 기타 필요한 환경 변수
+// ============================================
 
 module.exports = {
   port: process.env.PORT || 3000,
-  nodeEnv: process.env.NODE_ENV || 'development',
-  dbPath: process.env.DB_PATH || './database.sqlite'
+  // TODO: 추가 설정
 };
-

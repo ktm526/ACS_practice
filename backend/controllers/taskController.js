@@ -1,247 +1,89 @@
-const { Task, Robot } = require('../models');
-const { pathfindingService } = require('../services');
+// ============================================
+// TODO: Task 컨트롤러
+// ============================================
+// 작업 CRUD API 핸들러
+// 
+// 구현해야 할 함수:
+// - getAll: 모든 작업 조회
+// - getById: 특정 작업 조회
+// - create: 작업 생성 (경로 계산 포함)
+// - bulkCreate: 작업 일괄 생성
+// - update: 작업 정보 수정
+// - updateStatus: 작업 상태 업데이트
+// - assignRobot: 로봇에 작업 할당
+// - delete: 작업 삭제
+// - deleteAll: 모든 작업 삭제
+// 
+// 힌트: 작업 생성 시 pathfindingService를 사용하여 경로 계산
+// ============================================
 
-class TaskController {
-  // GET /api/tasks
-  async getAll(req, res) {
-    try {
-      const { status, robotId } = req.query;
-      
-      let where = {};
-      if (status) where.status = status;
-      if (robotId) where.robot_id = robotId;
-      
-      const tasks = await Task.findAll({ where });
-      res.json(tasks);
-    } catch (error) {
-      res.status(500).json({ error: error.message });
-    }
-  }
+// TODO: 모델과 서비스 가져오기
+// const { Task, Robot, Map } = require('../models');
+// const { pathfindingService } = require('../services');
 
-  // GET /api/tasks/:id
-  async getById(req, res) {
-    try {
-      const task = await Task.findByPk(req.params.id);
-      if (!task) {
-        return res.status(404).json({ error: 'Task not found' });
-      }
-      res.json(task);
-    } catch (error) {
-      res.status(500).json({ error: error.message });
-    }
-  }
+// 모든 작업 조회
+const getAll = async (req, res) => {
+  // TODO: 구현
+  res.json([]);
+};
 
-  // POST /api/tasks - 작업 생성 시 경로 자동 계산 (BFS 최단 경로)
-  async create(req, res) {
-    try {
-      const { id, name, robotId, toNodeId, status = 'pending' } = req.body;
-      
-      let path = [];
-      let distance = 0;
+// 특정 작업 조회
+const getById = async (req, res) => {
+  // TODO: 구현
+  res.status(404).json({ error: 'Not implemented' });
+};
 
-      // 로봇과 목적지가 지정되어 있으면 경로 계산
-      if (robotId && toNodeId) {
-        const robot = await Robot.findByPk(robotId);
-        
-        if (robot && robot.nodeId) {
-          // BFS로 최단 경로 탐색
-          path = await pathfindingService.findShortestPath(robot.nodeId, toNodeId);
-          
-          if (path) {
-            distance = await pathfindingService.calculatePathDistance(path);
-          } else {
-            path = [];
-          }
-        }
-      }
+// 작업 생성
+const create = async (req, res) => {
+  // TODO: 구현
+  // 힌트: 로봇의 현재 위치에서 목적지까지 경로 계산 필요
+  res.status(501).json({ error: 'Not implemented' });
+};
 
-      const task = await Task.create({
-        id,
-        name,
-        robotId,
-        toNodeId,
-        status,
-        path,
-        distance
-      });
+// 작업 일괄 생성
+const bulkCreate = async (req, res) => {
+  // TODO: 구현
+  res.status(501).json({ error: 'Not implemented' });
+};
 
-      res.status(201).json(task);
-    } catch (error) {
-      res.status(400).json({ error: error.message });
-    }
-  }
+// 작업 정보 수정
+const update = async (req, res) => {
+  // TODO: 구현
+  res.status(501).json({ error: 'Not implemented' });
+};
 
-  // POST /api/tasks/bulk
-  async bulkCreate(req, res) {
-    try {
-      // 각 태스크에 대해 경로 계산
-      const tasksWithPaths = await Promise.all(
-        req.body.map(async (taskData) => {
-          let path = [];
-          let distance = 0;
+// 작업 상태 업데이트
+const updateStatus = async (req, res) => {
+  // TODO: 구현
+  res.status(501).json({ error: 'Not implemented' });
+};
 
-          if (taskData.robotId && taskData.toNodeId) {
-            const robot = await Robot.findByPk(taskData.robotId);
-            
-            if (robot && robot.nodeId) {
-              // BFS로 최단 경로 탐색
-              path = await pathfindingService.findShortestPath(robot.nodeId, taskData.toNodeId);
-              if (path) {
-                distance = await pathfindingService.calculatePathDistance(path);
-              } else {
-                path = [];
-              }
-            }
-          }
+// 로봇에 작업 할당
+const assignRobot = async (req, res) => {
+  // TODO: 구현
+  res.status(501).json({ error: 'Not implemented' });
+};
 
-          return { ...taskData, path, distance };
-        })
-      );
+// 작업 삭제
+const remove = async (req, res) => {
+  // TODO: 구현
+  res.status(501).json({ error: 'Not implemented' });
+};
 
-      const tasks = await Task.bulkCreate(tasksWithPaths, {
-        updateOnDuplicate: ['name', 'robot_id', 'to_node_id', 'status', 'path', 'distance', 'updated_at']
-      });
-      
-      res.status(201).json(tasks);
-    } catch (error) {
-      res.status(400).json({ error: error.message });
-    }
-  }
+// 모든 작업 삭제
+const removeAll = async (req, res) => {
+  // TODO: 구현
+  res.status(501).json({ error: 'Not implemented' });
+};
 
-  // PUT /api/tasks/:id
-  async update(req, res) {
-    try {
-      const task = await Task.findByPk(req.params.id);
-      if (!task) {
-        return res.status(404).json({ error: 'Task not found' });
-      }
-
-      const { robotId, toNodeId } = req.body;
-      let updateData = { ...req.body };
-
-      // 로봇이나 목적지가 변경되면 경로 재계산
-      if (robotId !== undefined || toNodeId !== undefined) {
-        const newRobotId = robotId !== undefined ? robotId : task.robotId;
-        const newToNodeId = toNodeId !== undefined ? toNodeId : task.toNodeId;
-
-        if (newRobotId && newToNodeId) {
-          const robot = await Robot.findByPk(newRobotId);
-          
-          if (robot && robot.nodeId) {
-            // BFS로 최단 경로 탐색
-            const path = await pathfindingService.findShortestPath(robot.nodeId, newToNodeId);
-            updateData.path = path || [];
-            updateData.distance = path ? await pathfindingService.calculatePathDistance(path) : 0;
-          }
-        }
-      }
-
-      await task.update(updateData);
-      res.json(task);
-    } catch (error) {
-      res.status(400).json({ error: error.message });
-    }
-  }
-
-  // PATCH /api/tasks/:id/status
-  async updateStatus(req, res) {
-    try {
-      const { status } = req.body;
-      const task = await Task.findByPk(req.params.id);
-      if (!task) {
-        return res.status(404).json({ error: 'Task not found' });
-      }
-      await task.update({ status });
-      res.json(task);
-    } catch (error) {
-      res.status(400).json({ error: error.message });
-    }
-  }
-
-  // PATCH /api/tasks/:id/assign - 로봇 배정 시 경로 재계산
-  async assignRobot(req, res) {
-    try {
-      const { robotId } = req.body;
-      const task = await Task.findByPk(req.params.id);
-      if (!task) {
-        return res.status(404).json({ error: 'Task not found' });
-      }
-
-      let path = [];
-      let distance = 0;
-
-      if (robotId && task.toNodeId) {
-        const robot = await Robot.findByPk(robotId);
-        
-        if (robot && robot.nodeId) {
-          // BFS로 최단 경로 탐색
-          path = await pathfindingService.findShortestPath(robot.nodeId, task.toNodeId);
-          if (path) {
-            distance = await pathfindingService.calculatePathDistance(path);
-          }
-        }
-      }
-
-      await task.update({ robotId, path, distance });
-      res.json(task);
-    } catch (error) {
-      res.status(400).json({ error: error.message });
-    }
-  }
-
-  // POST /api/tasks/:id/recalculate - 경로 재계산 API
-  async recalculatePath(req, res) {
-    try {
-      const task = await Task.findByPk(req.params.id);
-      if (!task) {
-        return res.status(404).json({ error: 'Task not found' });
-      }
-
-      let path = [];
-      let distance = 0;
-
-      if (task.robotId && task.toNodeId) {
-        const robot = await Robot.findByPk(task.robotId);
-        
-        if (robot && robot.nodeId) {
-          // BFS로 최단 경로 탐색
-          path = await pathfindingService.findShortestPath(robot.nodeId, task.toNodeId);
-          if (path) {
-            distance = await pathfindingService.calculatePathDistance(path);
-          }
-        }
-      }
-
-      await task.update({ path, distance });
-      res.json(task);
-    } catch (error) {
-      res.status(500).json({ error: error.message });
-    }
-  }
-
-  // DELETE /api/tasks/:id
-  async delete(req, res) {
-    try {
-      const task = await Task.findByPk(req.params.id);
-      if (!task) {
-        return res.status(404).json({ error: 'Task not found' });
-      }
-      await task.destroy();
-      res.status(204).send();
-    } catch (error) {
-      res.status(500).json({ error: error.message });
-    }
-  }
-
-  // DELETE /api/tasks
-  async deleteAll(req, res) {
-    try {
-      await Task.destroy({ where: {} });
-      res.status(204).send();
-    } catch (error) {
-      res.status(500).json({ error: error.message });
-    }
-  }
-}
-
-module.exports = new TaskController();
+module.exports = {
+  getAll,
+  getById,
+  create,
+  bulkCreate,
+  update,
+  updateStatus,
+  assignRobot,
+  delete: remove,
+  deleteAll: removeAll,
+};

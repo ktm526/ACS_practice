@@ -1,148 +1,58 @@
-const { Map: MapModel } = require('../models');
+// ============================================
+// TODO: 경로 탐색 서비스
+// ============================================
+// A* 알고리즘을 사용한 최적 경로 탐색
+// 
+// 구현해야 할 함수:
+// - findPath(nodes, startNodeId, endNodeId): 시작 노드에서 끝 노드까지 최적 경로 계산
+// 
+// A* 알고리즘 개요:
+// 1. 시작 노드를 열린 목록(openSet)에 추가
+// 2. 열린 목록에서 f값이 가장 작은 노드를 선택
+// 3. 선택된 노드가 목표 노드이면 경로 반환
+// 4. 선택된 노드의 이웃 노드들을 검사하여 열린 목록 갱신
+// 5. 2-4 반복
+// 
+// f(n) = g(n) + h(n)
+// - g(n): 시작 노드에서 현재 노드까지의 실제 비용
+// - h(n): 현재 노드에서 목표 노드까지의 추정 비용 (휴리스틱)
+// 
+// 참고: https://en.wikipedia.org/wiki/A*_search_algorithm
+// ============================================
 
-class PathfindingService {
-  /**
-   * DFS를 사용하여 시작 노드에서 목표 노드까지의 경로를 찾습니다.
-   * @param {string} startNodeId - 시작 노드 ID
-   * @param {string} endNodeId - 목표 노드 ID
-   * @returns {Promise<string[]|null>} - 노드 ID 배열 (경로) 또는 null (경로 없음)
-   */
-  async findPath(startNodeId, endNodeId) {
-    if (startNodeId === endNodeId) {
-      return [startNodeId];
-    }
+/**
+ * 두 노드 간의 거리 계산 (유클리드 거리)
+ * @param {Object} nodeA - 노드 A { x, y }
+ * @param {Object} nodeB - 노드 B { x, y }
+ * @returns {number} 두 노드 간의 거리
+ */
+const calculateDistance = (nodeA, nodeB) => {
+  // TODO: 유클리드 거리 공식 구현
+  // sqrt((x2-x1)^2 + (y2-y1)^2)
+  return 0;
+};
 
-    // 모든 노드 가져오기
-    const nodes = await MapModel.findAll();
-    
-    // 노드 맵 생성 (빠른 조회용)
-    const nodeMap = new Map();
-    nodes.forEach(node => {
-      nodeMap.set(node.id, {
-        id: node.id,
-        connections: node.connections || []
-      });
-    });
+/**
+ * A* 알고리즘을 사용한 경로 탐색
+ * @param {Array} nodes - 노드 배열 [{ id, x, y, connections: [] }, ...]
+ * @param {string} startNodeId - 시작 노드 ID
+ * @param {string} endNodeId - 도착 노드 ID
+ * @returns {Array|null} 경로 (노드 ID 배열) 또는 null (경로 없음)
+ */
+const findPath = (nodes, startNodeId, endNodeId) => {
+  // TODO: A* 알고리즘 구현
+  // 
+  // 힌트:
+  // 1. 노드 맵 생성 (빠른 조회를 위해)
+  // 2. openSet, closedSet 초기화
+  // 3. gScore, fScore 초기화
+  // 4. 메인 루프 구현
+  // 5. 경로 재구성
+  
+  return null; // 경로를 찾지 못한 경우
+};
 
-    // 시작/끝 노드 존재 확인
-    if (!nodeMap.has(startNodeId) || !nodeMap.has(endNodeId)) {
-      return null;
-    }
-
-    // DFS로 경로 탐색
-    const visited = new Set();
-    const path = [];
-    
-    const dfs = (currentId) => {
-      if (currentId === endNodeId) {
-        path.push(currentId);
-        return true;
-      }
-
-      visited.add(currentId);
-      path.push(currentId);
-
-      const currentNode = nodeMap.get(currentId);
-      const connections = currentNode.connections || [];
-
-      for (const nextId of connections) {
-        if (!visited.has(nextId)) {
-          if (dfs(nextId)) {
-            return true;
-          }
-        }
-      }
-
-      // 백트래킹
-      path.pop();
-      return false;
-    };
-
-    const found = dfs(startNodeId);
-    return found ? path : null;
-  }
-
-  /**
-   * BFS를 사용하여 최단 경로를 찾습니다.
-   * @param {string} startNodeId - 시작 노드 ID
-   * @param {string} endNodeId - 목표 노드 ID
-   * @returns {Promise<string[]|null>} - 노드 ID 배열 (최단 경로) 또는 null
-   */
-  async findShortestPath(startNodeId, endNodeId) {
-    if (startNodeId === endNodeId) {
-      return [startNodeId];
-    }
-
-    const nodes = await MapModel.findAll();
-    
-    const nodeMap = new Map();
-    nodes.forEach(node => {
-      nodeMap.set(node.id, {
-        id: node.id,
-        connections: node.connections || []
-      });
-    });
-
-    if (!nodeMap.has(startNodeId) || !nodeMap.has(endNodeId)) {
-      return null;
-    }
-
-    // BFS
-    const queue = [[startNodeId]];
-    const visited = new Set([startNodeId]);
-
-    while (queue.length > 0) {
-      const currentPath = queue.shift();
-      const currentId = currentPath[currentPath.length - 1];
-
-      const currentNode = nodeMap.get(currentId);
-      const connections = currentNode.connections || [];
-
-      for (const nextId of connections) {
-        if (nextId === endNodeId) {
-          return [...currentPath, nextId];
-        }
-
-        if (!visited.has(nextId)) {
-          visited.add(nextId);
-          queue.push([...currentPath, nextId]);
-        }
-      }
-    }
-
-    return null;
-  }
-
-  /**
-   * 경로의 총 거리를 계산합니다 (유클리드 거리 기준)
-   * @param {string[]} path - 노드 ID 배열
-   * @returns {Promise<number>} - 총 거리
-   */
-  async calculatePathDistance(path) {
-    if (!path || path.length < 2) {
-      return 0;
-    }
-
-    const nodes = await MapModel.findAll();
-    const nodeMap = new Map();
-    nodes.forEach(node => {
-      nodeMap.set(node.id, { x: node.x, y: node.y });
-    });
-
-    let totalDistance = 0;
-    for (let i = 0; i < path.length - 1; i++) {
-      const from = nodeMap.get(path[i]);
-      const to = nodeMap.get(path[i + 1]);
-      
-      if (from && to) {
-        const dx = to.x - from.x;
-        const dy = to.y - from.y;
-        totalDistance += Math.sqrt(dx * dx + dy * dy);
-      }
-    }
-
-    return Math.round(totalDistance * 100) / 100;
-  }
-}
-
-module.exports = new PathfindingService();
+module.exports = {
+  findPath,
+  calculateDistance,
+};
